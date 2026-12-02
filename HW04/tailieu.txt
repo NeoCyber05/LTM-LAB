@@ -1,0 +1,50 @@
+Hướng dẫn
+Hạn nộp: cuối buổi học hiện tại, điểm cộng cho các sinh viên nộp bài đúng và sớm nhất
+Yêu cầu nộp bài:
+Tạo Makefile để biên dịch  
+Đóng gói tất cả file mã nguồn và Makefile vào một file nén có tên theo định dạnh  
+
+HotenSV_MSSV_HW1.zip. Ví dụ: NguyenVanA_20161234_HW4.zip  
+
+Nộp bài theo quy định  
+
+Tạo ra ứng dụng cung cấp mạng sử dụng UDP socket với các yêu cầu sau
+Phía Server
+Chạy ở số hiệu cổng bất kỳ theo tham số dòng lệnh như sau:
+            ./server PortNumber (Ví dụ ./server 5500)
+Cho phép làm việc với hứa ký tự không phải là chữ cái hoặc chữ số, gửi lại thông báo lỗi (Không hiển thị kết quả phía server)
+Phía Client:
+•     Kết nối tới server. Sử dụng tham số dòng lệnh cho địa chỉ IP và số hiệu cổng của
+server kết nối tới. Cú pháp:
+        ./client IPAddress PortNumber (Ví dụ: ./client 127.0.0.1 5500)
+•     Cho phép người dùng nhập xâu bất kỳ từ bàn phím và gửi cho server
+•     Nhận kết quả của client khác (client thứ 2) từ server và hiển thị nội dung
+•     Chức năng lặp lại cho tới khi người dung nhập xâu @ hoặc #.
+
+Lưu ý: Tạo Makefile với tên file thực thi sau khi biên dịch là server và client
+2. Bảng tổng hợp Đầu vào & Đầu ra
+Phía Server (./server <PortNumber>)
+1	Start Server	./server 5500	Banner: [Server] UDP Server is running on port 5500...	None
+2	Invalid / Missing CLI arguments	./server or ./server abc or ./server 99999	Usage: ./server <PortNumber>
+Error: Invalid port number ... (Exit code != 0)	None
+3	Client 1 connects	UDP init packet from 127.0.0.1:50001	[Server] Client 1 connected from 127.0.0.1:50001	None
+4	Client 2 connects	UDP init packet from 127.0.0.1:60089	[Server] Client 2 connected from 127.0.0.1:60089	None
+5	Valid alphanumeric string received	From Client 1 (127.0.0.1:50001): Hello123	Display on server:
+[Client 1 (127.0.0.1:50001)]: Hello123	Forward to Client 2:
+[127.0.0.1:50001]: Hello123
+6	Invalid string (contains spaces, symbols)	From Client 1: hello world or Test!@#	NO DISPLAY ON SERVER (strictly compliant with requirements)	Reply to Client 1:
+Error: String contains invalid characters! Only alphanumeric characters are allowed.
+7	Client disconnects (@ or #)	From Client 1: @ or #	[Server] Client 1 (127.0.0.1:50001) disconnected (exit token '@').
+(Slot is freed)	None
+8	3rd Client tries to connect while full	From 127.0.0.1:65000	None	Reply to Client 3:
+Error: Server is full (maximum 2 clients reached).
+Phía Client (./client <IPAddress> <PortNumber>)
+1	Start Client	CLI: ./client 127.0.0.1 5500	Connected to server 127.0.0.1 at port 5500
+[You]:	Connect token __CONNECT__
+2	Enter valid string	User types Hi2026 + Enter	[You]:	Send Hi2026
+3	Receive message from other client	Incoming UDP from Server: [127.0.0.1:60089]: Hi	[127.0.0.1:60089]: Hi
+[You]:	None
+4	Enter invalid string	User types hello world + Enter	Error: String contains invalid characters! Only alphanumeric characters are allowed.
+[You]:	Send hello world
+5	Empty line / Enter	User presses Enter directly	[You]:	None
+6	Exit with @ or #	User types @ or # + Enter	Program exits cleanly with return code 0	Send @ or #

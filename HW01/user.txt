@@ -1,0 +1,8 @@
+Hedspi:hedpsi2016:0:10
+Hust:hust123:1:4
+soict:soictfit:1:8
+alice:alice123:1:9.5
+bob:bobpass:1:3
+charlie:charlie2024:1:5
+david:davidpwd:0:2.5
+khanh:test:1:10
